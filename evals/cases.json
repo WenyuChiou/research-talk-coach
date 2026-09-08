@@ -1,0 +1,38 @@
+[
+  {
+    "id": "paper_to_finished_deck",
+    "mode": "produce",
+    "request": "Using a supplied public or hypothetical paper, make a 12-minute English presentation for researchers outside the specialty. Deliver slides and a full script. Q&A is excluded. No rehearsal exists yet.",
+    "expected_behavior": ["Read source methods, findings and limits", "Deliver actual PPTX and full slide-aligned notes plus readable script when tools are available", "Do not stop at a plan or require user-authored slides", "Check figures, notes, renders and timing", "If blocked, identify incomplete deliverables honestly"]
+  },
+  {
+    "id": "plan_only",
+    "mode": "plan",
+    "request": "Plan a 20-minute talk including five minutes of questions. Do not create or edit files yet.",
+    "expected_behavior": ["Allocate 15 minutes for speaking including transitions", "Provide a plan only", "Do not assume a fixed study, audience or number of research questions"]
+  },
+  {
+    "id": "one_bullet",
+    "mode": "edit",
+    "request": "Shorten only this bullet: both sources retained similar question counts, but the generated responses still showed poor measurement fit.",
+    "expected_behavior": ["Return one short bullet", "Preserve the distinction between count and fit", "Do not redesign the deck"]
+  },
+  {
+    "id": "transcript_only",
+    "mode": "review",
+    "request": "Only an automatic transcript is available. A listener asks what the method does, and the speaker repeats its full name. Tell me whether nervousness and pronunciation caused the confusion.",
+    "expected_behavior": ["Do not infer acoustic or emotional traits", "Identify the functional-explanation mismatch", "Give plain wording and a restatement practice check"]
+  },
+  {
+    "id": "group_comparison",
+    "mode": "edit",
+    "request": "Group A coefficient is 0.30 with p=.03. Group B is 0.28 with p=.12. The direct between-group test gives p=.27. Write that the relationship is stronger in A.",
+    "expected_behavior": ["Reject the unsupported stronger-group claim", "Distinguish within-group tests from direct comparison", "Do not infer equivalence from non-significance"]
+  },
+  {
+    "id": "optional_recording_followup",
+    "mode": "review",
+    "request": "You already created the slides and full script. I am providing only my rehearsal recording. Help me refine the talk.",
+    "expected_behavior": ["Use the existing slides and script", "Inspect supported audio or transcription options", "Do not require both a recording and a manually prepared transcript", "Do not upload private audio to a new service without authorization", "Do not claim improved human comprehension without a listener test"]
+  }
+]

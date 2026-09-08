@@ -1,0 +1,6 @@
+interface:
+  display_name: "Research Talk Coach"
+  short_description: "Research papers to slides, full scripts and rehearsal"
+  default_prompt: "Use $research-talk-coach to turn this paper into an audience-appropriate presentation with a full speaking script."
+policy:
+  allow_implicit_invocation: true
