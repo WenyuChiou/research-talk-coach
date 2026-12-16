@@ -60,7 +60,7 @@ For actual deck edits, inspect rendered output and notes against the source, ver
 
 For substantive work, check three different outcomes:
 
-- **Artifact correctness:** content, numbers, labels, source versions, notes, requested scope, timing arithmetic, and visual legibility where rendered.
+- **Artifact correctness:** content, numbers, labels, source versions, notes, requested scope, timing arithmetic, and visual legibility where rendered. For decks/scripts, also check first-use explanations and unexplained numbering gaps across text and figures using [slides-and-script](references/slides-and-script.md).
 - **Coaching usefulness:** proposed changes identify a concrete barrier and supply usable revised wording, visual direction, a practice task, or a decision. Generic advice alone is insufficient.
 - **Audience effectiveness:** a fresh listener can restate the question, comparison, finding, and limitation. Until tested with listeners, report this as pending. Automated validation and agent role-play do not prove improved human comprehension.
 

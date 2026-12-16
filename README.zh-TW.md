@@ -4,108 +4,68 @@
 
 # Research Talk Coach
 
-**給 AI 一篇 paper，完成簡報與完整逐字稿。**
+**給 AI 一篇 paper，產出適合跨領域聽眾的簡報與完整逐字稿。**
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [使用範例](examples/quickstart.md) · [驗證範圍](docs/testing.md)
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Package checks](https://github.com/WenyuChiou/research-talk-coach/actions/workflows/test.yml/badge.svg)](https://github.com/WenyuChiou/research-talk-coach/actions/workflows/test.yml)
+
 </div>
 
-讓 AI 協助你把研究文章轉成適合聽眾的報告，尤其適合跨領域 seminar。
-不只改英文，也處理證據取捨、解釋順序、圖表讀法、簡報、逐字稿與試講回饋。
-
-## 直接從文章開始
-
-```text
-使用 $research-talk-coach，把這篇 paper 做成附完整逐字稿的簡報。
-我要講 18 分鐘，不含 Q&A。對象是非本領域研究者，使用英文。
-請完成 PPTX，把完整講稿放入每頁備註，另附可閱讀版本。
-保留科學圖表的準確性，安排轉場、時間與相關 Q&A。
-```
-
-你不需要先寫大綱、製作初版 slides 或錄音。提供文章、聽眾、時間，以及必要的
-語言或版型要求即可。只有明確說「先給規劃」時，才停在規劃。
+可移植的 AI skill，將研究論文轉為非本領域聽眾也能聽懂的報告——涵蓋證據取捨、先備知識排序、圖表解說、完整逐字稿與可選的試講檢視。
 
 ![使用流程：文章與聽眾條件、簡報與完整講稿、可選的試講修訂](docs/assets/workflow.png)
 
-## 會交付什麼？
+## 使用模式
 
-| 交付 | 內容 |
-|---|---|
-| 簡報 | 適合聽眾的敘事、清楚的比較、可讀的科學圖表 |
-| 完整逐字稿 | 每頁備註與獨立講稿，包含可口述句子、轉場和讀圖提示 |
-| 時間與答辯準備 | 預估時間、停頓空間、必要 appendix 和 Q&A |
-| 可選的試講修訂 | 根據錄音或轉錄，調整難懂的解釋、資訊安排與時間 |
+| 模式 | 觸發條件 | 交付內容 |
+|---|---|---|
+| **Produce** | 提供論文＋聽眾＋時間 | 完整簡報（支援工具時產出 PPTX）、每頁備註與獨立講稿、時間配置與 Q&A |
+| **Plan** | 明確要求只做規劃 | 聽眾分析、主張／證據對應表、先備知識地圖與分段故事線 |
+| **Edit** | 修改簡報、圖表或講稿 | 精準修訂、首次出現詞彙解說、逐句口述順稿檢查與證據界線 |
+| **Review** | 試講錄音、逐字稿或問答 | 標明證據來源的診斷、具體改寫建議與練習任務 |
 
-**實際的檔案與音訊能力由使用的 AI 環境提供。** 這是指令型 skill，不內建
-PowerPoint 產生器或語音辨識引擎。製作與檢查 PPTX 需要可用工具，直接判斷
-聲音表現需要音訊能力。工具不足時必須說明未完成部分，不能把大綱當成成品。
+## 快速安裝
 
-## 安裝
+只需安裝獨立完整的 [`skills/research-talk-coach`](skills/research-talk-coach/SKILL.md) 資料夾（須連同 `references/` 一起保留）。
 
-可安裝的資料夾是 [`skills/research-talk-coach`](skills/research-talk-coach/SKILL.md)，
-必須連同 `references/` 保留。載入 skill 本身不需要 API key 或 Python 套件，
-但 AI 模型和外部工具可能收費。
+- **Codex：** 直接請 Codex 安裝：`Install the skill from https://github.com/WenyuChiou/research-talk-coach/tree/main/skills/research-talk-coach`，之後以 `$research-talk-coach` 呼叫。
+- **Claude Code / Codex / Gemini / Antigravity：** 下載後僅複製 `skills/research-talk-coach/` 至主機 skill 目錄：
 
-### Codex
-
-直接告訴 Codex：
-
-```text
-安裝這個 GitHub skill：
-https://github.com/WenyuChiou/research-talk-coach/tree/main/skills/research-talk-coach
+```bash
+git clone https://github.com/WenyuChiou/research-talk-coach.git
+# 將 skills/research-talk-coach/ 複製到：
+#   Claude Code:  ~/.claude/skills/research-talk-coach/      (使用 /research-talk-coach)
+#   Codex:        ~/.codex/skills/research-talk-coach/       (使用 $research-talk-coach)
+#   Gemini:       ~/.gemini/skills/research-talk-coach/
+#   Antigravity:  ~/.agents/skills/research-talk-coach/
 ```
 
-之後以 `$research-talk-coach` 使用。如果已有舊版或個人化版本，先比較差異，
-不要直接覆寫。
+若本機已有個人設定版本，覆寫前請先比對差異。
 
-### Claude Code／手動安裝
+## 複製即用提示詞
 
-先 clone repository，再將其中的 `skills/research-talk-coach/` 複製到主機的 skill
-資料夾，不要把整個 repository root 當成可載入的 skill。
-
-- Codex bundled installer 通常使用 `~/.codex/skills/research-talk-coach/`，或自訂 `$CODEX_HOME/skills/`。
-- Claude Code 使用 `~/.claude/skills/research-talk-coach/`，載入後以 `/research-talk-coach` 呼叫。
-- 其他 agent 使用該主機的技能載入方式，或要求讀取 `SKILL.md` 和相關參考檔。
-
-這是獨立 skill 套件，不代表已登錄 marketplace，也不宣稱已在所有主機完成實測。
-完整安裝說明與官方來源見 [English README](README.md)。
-
-## 試講之後
-
+**1. 從論文產出簡報與完整講稿**
 ```text
-使用 $research-talk-coach。這是我的試講錄音（或轉錄文字）。
-請對照先前的簡報與逐字稿，找出不容易理解的地方並修改。
-檢查時間，分開標示觀察到的問題和你的推論。
+使用 $research-talk-coach，根據這篇論文製作 12 分鐘英文簡報（不含 Q&A），對象為非本領域研究者。請產出 PPTX（每頁備註放入完整講稿）、另附可閱讀講稿、時間分配與預期 Q&A。
 ```
 
-錄音與轉錄擇一即可。只有轉錄時，可以檢查內容和問答，但不能推測發音、語調或
-緊張程度。私密錄音不應未經同意上傳到新服務。
+**2. 修訂單頁簡報、圖表或口述講稿**
+```text
+使用 $research-talk-coach。第 4 頁請先說明方法解決的問題再給名稱，檢查簡報與圖表是否有未解釋的專有名詞或跳號，並完整口述順讀修改後的講稿。
+```
+
+**3. 依試講錄音或逐字稿檢視**
+```text
+使用 $research-talk-coach。請對照這份試講錄音（或逐字稿）與先前準備的簡報講稿，找出非本領域聽眾可能斷線的地方、改寫說法、核對時間，並區分觀察事實與推論。
+```
 
 ## 核心原則
 
-- 先講方法解決什麼問題，再講名稱與流程。
-- 挑有意義、證據支持的發現，不只挑顯著或漂亮的結果。
-- 口述概念名稱，必要定義在再次使用時提醒。
-- 每頁集中完成一個理解任務，不硬性限制一頁只能一個名詞。
-- 圖表要說清楚比較對象、發現與意義。
-- 問例子就給例子，問好壞標準就回答判準與證據。
+- **先說用途再給名稱：** 首次出現的專有名詞或縮寫，於簡報文字、圖表標籤與講稿中皆以白話先說明作用，再帶出術語或編號。
+- **嚴守證據界線：** 保留不確定性、估計方式與適用範圍；不顯著不等於相同，平均相近不等於分布一致，流程箭頭不能單獨證明因果。
+- **交稿前完整口述順讀：** 講稿須逐句檢查是否自然好唸、首次聆聽即可跟上，不直接交付書面報告體長句。
+- **誠實回報能力與驗證限制：** 產檔與聽音取決於主機工具，欠缺時須明確揭露；離線程式檢查不等於真人聽懂（詳見 [測試範圍與限制](docs/testing.md)）。
 
-白話不等於改變科學意義。不顯著不代表相同，平均接近不代表分布一致，箭頭也
-不會自行證明因果。
-
-## 如何驗收？
-
-先檢查內容、數字、備註、時間與可用的渲染結果，再請陌生聽眾復述研究問題、
-比較對象、主要發現和限制。**通過程式測試不等於真人已經聽懂。**
-見 [測試範圍與限制](docs/testing.md)。
-
-## 相關專案
-
-- [AI Research Skills](https://github.com/WenyuChiou/ai-research-skills)
-- [Academic Writing Skills](https://github.com/WenyuChiou/academic-writing-skills)
-- [AI Agent 學習地圖](https://github.com/WenyuChiou/awesome-agentic-ai-zh)
-
-公開版不包含個人錄音、未發表研究材料或私人 coaching 紀錄。
-歡迎提供經匿名化的問題案例與可驗證改進。
-
-授權：[MIT](LICENSE)。[視覺素材與生成說明](docs/assets/prompts.md)。
+[MIT](LICENSE) · [視覺素材說明](docs/assets/prompts.md) · [更多範例](examples/quickstart.md)

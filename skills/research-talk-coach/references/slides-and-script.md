@@ -20,6 +20,12 @@ Keep exact technical meanings. Use full conceptual names in speech whenever code
 
 Reintroduce load-bearing definitions at the point of reuse after a long interval. A brief reminder can be more effective than repeating the full formal definition. Preserve operational thresholds and inclusion rules. Do not imply a comparison group has none of the constraints simply because it does not meet the study's classification rule.
 
+For unfamiliar terms, explain the job in ordinary language before giving the technical name. Expanding an acronym or translating a term is not necessarily an explanation. For example, explain a test set as tasks reserved for final evaluation and not used to adjust the workflow during development. State what is being adjusted (workflow, prompts, or model parameters) and what inputs are available during evaluation; do not imply that reserved tasks prove the underlying model never encountered their sources. Apply this distinction to the actual study, not as a universal experimental setup.
+
+When selecting only part of a source's numbered hypotheses, questions, or modules, check whether the audience will mistake retained IDs for a missing step. Prefer descriptive names when IDs add no meaning. If source IDs matter, preserve them and briefly explain the selection or show a mapping in notes/backup. Do not silently renumber the source or invent why an item was omitted. Describe feasibility or another check as covered elsewhere only when the source or explicit revision supports that decision.
+
+Apply the same explanation to slide text, figure labels (including text embedded in images), captions, spoken notes, and Q&A. A glossary alone does not fix an unexplained term on the main slide. Replace an unnecessary label, add a nearby plain-language cue, or introduce its meaning before using the figure; revise or regenerate image labels when needed while preserving scientific content.
+
 ## Reading a scientific figure
 
 Identify the question and the objects compared. Then explain only the encodings required for the chosen finding: axes and units, a distribution's meaning, the relevant line or symbol. Walk through one point or pair before discussing a complex pattern.
@@ -48,6 +54,12 @@ Transitions should state why the next comparison is necessary. Example: 'The ave
 
 Separate the verbatim preparation script from a rehearsal cue sheet. A cue sheet contains the main point, example, reading cue, caveat, and transition, making recovery from a forgotten sentence easier. Mark planned pauses as coaching cues, not observed speech behavior.
 
+Before delivering a drafted or revised script, do a complete spoken read-through of the authored scope, including transitions. Address the intended listener and ask sentence by sentence: Would someone naturally say this aloud? Can this listener follow it on first hearing, without rereading? Rewrite written-report phrasing, stacked technical nouns, long nested clauses, vague referents, and abrupt transitions; reread changed passages with their surrounding sentences. This is the author's task, not a request for the user to rehearse before receiving a usable script.
+
+For a general audience, lead with a recognizable problem, what happens, and why it matters. Remove terminology that does not help that listener understand the claim or comparison; explain necessary terms through their function or a concrete example. Expanding an engineering acronym into an equally unfamiliar phrase is insufficient. Preserve evidence and limitations while moving optional implementation detail to backup. If the read-through is text-based, describe it as a wording check, not an audio audition or measured rehearsal.
+
 ## Edit acceptance
 
 Compare the final artifact with requested changes and the scientific source. Verify notes are for the same study, numbering and acronyms agree, the source deck remains untouched when a revision copy was intended, and existing elements outside scope survive. If edits or visual inspection could not be completed, hand off an exact change list and state the limitation.
+
+Check first use of essential terms and any gaps in visible numbering from a cold listener's perspective. Verify that the meaning is supplied at the point of use, including on rendered figures, rather than only in a separate glossary. Record any retained technical labels and where they are explained; this artifact check does not establish actual listener comprehension.
