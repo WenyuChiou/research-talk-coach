@@ -1,13 +1,12 @@
 <div align="center">
 
-![Research Talk Coach：從文章到研究報告](docs/assets/social-preview.jpg)
-
 # Research Talk Coach
 
 **給 AI 一篇 paper，產出適合跨領域聽眾的簡報與完整逐字稿。**
 
-[English](README.md) · [繁體中文](README.zh-TW.md) · [使用範例](examples/quickstart.md) · [驗證範圍](docs/testing.md)
+[English](README.md) · [繁體中文](README.zh-TW.md) · [使用範例](examples/quickstart.md) · [驗證範圍](docs/testing.md) · 隸屬 [ai-research-skills](https://github.com/WenyuChiou/ai-research-skills)
 
+[![Version: v1.0.0](https://img.shields.io/badge/version-v1.0.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Package checks](https://github.com/WenyuChiou/research-talk-coach/actions/workflows/test.yml/badge.svg)](https://github.com/WenyuChiou/research-talk-coach/actions/workflows/test.yml)
 
@@ -31,7 +30,8 @@
 只需安裝獨立完整的 [`skills/research-talk-coach`](skills/research-talk-coach/SKILL.md) 資料夾（須連同 `references/` 一起保留）。
 
 - **Codex：** 直接請 Codex 安裝：`Install the skill from https://github.com/WenyuChiou/research-talk-coach/tree/main/skills/research-talk-coach`，之後以 `$research-talk-coach` 呼叫。
-- **Claude Code / Codex / Gemini / Antigravity：** 下載後僅複製 `skills/research-talk-coach/` 至主機 skill 目錄：
+- **透過 [ai-research-skills](https://github.com/WenyuChiou/ai-research-skills) 一鍵部署：** 執行 `bash scripts/deploy.sh --with-companions` 或 `.\scripts\deploy.ps1 -WithCompanions`。
+- **Claude Code / Codex / Gemini / Antigravity / Cursor：** 下載後僅複製 `skills/research-talk-coach/` 至主機 skill 目錄：
 
 ```bash
 git clone https://github.com/WenyuChiou/research-talk-coach.git
@@ -40,6 +40,7 @@ git clone https://github.com/WenyuChiou/research-talk-coach.git
 #   Codex:        ~/.codex/skills/research-talk-coach/       (使用 $research-talk-coach)
 #   Gemini:       ~/.gemini/skills/research-talk-coach/
 #   Antigravity:  ~/.agents/skills/research-talk-coach/
+#   Cursor:       ~/.cursor/skills/research-talk-coach/
 ```
 
 若本機已有個人設定版本，覆寫前請先比對差異。
@@ -67,5 +68,6 @@ git clone https://github.com/WenyuChiou/research-talk-coach.git
 - **嚴守證據界線：** 保留不確定性、估計方式與適用範圍；不顯著不等於相同，平均相近不等於分布一致，流程箭頭不能單獨證明因果。
 - **交稿前完整口述順讀：** 講稿須逐句檢查是否自然好唸、首次聆聽即可跟上，不直接交付書面報告體長句。
 - **誠實回報能力與驗證限制：** 產檔與聽音取決於主機工具，欠缺時須明確揭露；離線程式檢查不等於真人聽懂（詳見 [測試範圍與限制](docs/testing.md)）。
+- **生態系搭配：** 漸進式簡報與系統架構圖請搭配 [`technical-visual-explainer`](https://github.com/WenyuChiou/technical-visual-explainer)；論文手稿撰寫與證據對齊請使用 [`academic-writing-skills`](https://github.com/WenyuChiou/academic-writing-skills)（整合於 [`ai-research-skills`](https://github.com/WenyuChiou/ai-research-skills)）。
 
 [MIT](LICENSE) · [視覺素材說明](docs/assets/prompts.md) · [更多範例](examples/quickstart.md)

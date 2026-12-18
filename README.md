@@ -1,13 +1,12 @@
 <div align="center">
 
-![Research Talk Coach — from paper to presentation](docs/assets/social-preview.jpg)
-
 # Research Talk Coach
 
 **Give your agent a paper. Get audience-ready slides and a full speaking script.**
 
-[English](README.md) · [繁體中文](README.zh-TW.md) · [Examples](examples/quickstart.md) · [Testing](docs/testing.md)
+[English](README.md) · [繁體中文](README.zh-TW.md) · [Examples](examples/quickstart.md) · [Testing](docs/testing.md) · Part of [ai-research-skills](https://github.com/WenyuChiou/ai-research-skills)
 
+[![Version: v1.0.0](https://img.shields.io/badge/version-v1.0.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Package checks](https://github.com/WenyuChiou/research-talk-coach/actions/workflows/test.yml/badge.svg)](https://github.com/WenyuChiou/research-talk-coach/actions/workflows/test.yml)
 
@@ -31,7 +30,8 @@ A portable agent skill that turns a research paper into a talk understandable ou
 Install **only** the self-contained [`skills/research-talk-coach`](skills/research-talk-coach/SKILL.md) directory (keep `references/` with it).
 
 - **Codex:** Ask Codex: `Install the skill from https://github.com/WenyuChiou/research-talk-coach/tree/main/skills/research-talk-coach`, then invoke `$research-talk-coach`.
-- **Claude Code / Codex / Gemini / Antigravity:** Clone and copy `skills/research-talk-coach/` to your host's skill directory:
+- **Via [ai-research-skills](https://github.com/WenyuChiou/ai-research-skills):** Deploy with companions using `bash scripts/deploy.sh --with-companions` or `.\scripts\deploy.ps1 -WithCompanions`.
+- **Claude Code / Codex / Gemini / Antigravity / Cursor:** Clone and copy `skills/research-talk-coach/` to your host's skill directory:
 
 ```bash
 git clone https://github.com/WenyuChiou/research-talk-coach.git
@@ -40,6 +40,7 @@ git clone https://github.com/WenyuChiou/research-talk-coach.git
 #   Codex:        ~/.codex/skills/research-talk-coach/       (invoke $research-talk-coach)
 #   Gemini:       ~/.gemini/skills/research-talk-coach/
 #   Antigravity:  ~/.agents/skills/research-talk-coach/
+#   Cursor:       ~/.cursor/skills/research-talk-coach/
 ```
 
 Compare versions before overwriting any local customizations.
@@ -67,5 +68,6 @@ Use $research-talk-coach. Compare this rehearsal recording (or transcript) with 
 - **Match evidence strictly:** Preserve uncertainty, estimators, and scope; non-significance is not equivalence, similar averages are not equal distributions, and diagrams do not prove causality.
 - **Full spoken read-through:** Drafted scripts are checked sentence by sentence for natural spoken flow and cold-listener clarity, never delivered as dense report prose.
 - **Capability & verification honesty:** File rendering and audio analysis depend on host tools; missing capabilities are disclosed, and offline checks do not prove human comprehension ([Testing & limits](docs/testing.md)).
+- **Companion skills:** Progressive talk/architecture diagrams live in [`technical-visual-explainer`](https://github.com/WenyuChiou/technical-visual-explainer); manuscript prose and evidence alignment live in [`academic-writing-skills`](https://github.com/WenyuChiou/academic-writing-skills) (via [`ai-research-skills`](https://github.com/WenyuChiou/ai-research-skills)).
 
 [MIT](LICENSE) · [Visual asset notes](docs/assets/prompts.md) · [More examples](examples/quickstart.md)
