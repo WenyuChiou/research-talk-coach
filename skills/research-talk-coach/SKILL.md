@@ -20,7 +20,7 @@ Read only relevant references. The references specify behavior, not a mandatory 
 
 ## Establish the task
 
-Reuse facts already provided. Identify the audience's actual background, presentation purpose, speaking language, available time, whether Q&A is included, source versions, and requested deliverable. Ask only for consequential information that is missing. Otherwise state adjustable assumptions. Adapt the speaking language and level of explanation to this audience. Never silently assume a fixed duration for a new task.
+Reuse facts already provided. When a manuscript supplies an `audience:` record (from `academic-writing-skills`'s `audience-contract.md`, `.research/`, or `manuscript_state.json`), inherit `primary`, `knows`, `does_not_know`, and `decision` as the starting baseline and adapt only where the talk audience differs; standalone talk requests remain unchanged without `academic-writing-skills`. Identify the audience's actual background, presentation purpose, speaking language, available time, whether Q&A is included, source versions, and requested deliverable. Ask only for consequential information that is missing. Otherwise state adjustable assumptions. Adapt the speaking language and level of explanation to this audience. Never silently assume a fixed duration for a new task.
 
 Inspect the supplied material before judging it. When a paper is available, read its relevant methods, results, figures/captions, and limitations, not only the abstract. Trace important claims to evidence. Identify contradictory sources and unresolved claims before polishing them.
 
