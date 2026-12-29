@@ -8,6 +8,8 @@ Clarify the task's purpose: research exchange, methods teaching, examination, jo
 
 Use a compact brief: source/version; audience; purpose; time including or excluding Q&A; language; required findings; likely misunderstanding; requested artifact. If a preference has already been supplied, do not ask again.
 
+If the source manuscript supplies an `audience:` record (from `academic-writing-skills`'s `audience-contract.md`, `.research/`, or `manuscript_state.json`), inherit `primary`, `knows`, `does_not_know`, and `decision` as the starting baseline—along with `secondary` or `likely_misreading` when present—and adapt only where the talk audience differs (for example, a broader conference room, a shorter time budget, or spoken onboarding instead of written prose). Note what changed from the inherited baseline, and keep the invariant that audience adaptation never alters facts, numbers, citation support, causal strength, or stated limitations. This handoff is optional: standalone talk requests work unchanged without `academic-writing-skills` or an `audience:` record.
+
 ## Read critically before shortening
 
 For major work inspect the research question, design, sample/unit, primary results, figure captions, comparison baseline, robustness, and limitations. Check supporting tables when a headline depends on them. Mark unverified claims rather than fill gaps with plausible facts.
